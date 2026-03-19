@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Configuration</h2>
+
+<form action="/results" method="POST">
+
+    <label>Treatment:</label>
+    <select name="treatment">
+        {% for col in columns %}
+            <option value="{{ col }}">{{ col }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Outcome:</label>
+    <select name="outcome">
+        {% for col in columns %}
+            <option value="{{ col }}">{{ col }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Features:</label><br>
+    {% for col in columns %}
+        <input type="checkbox" name="features" value="{{ col }}"> {{ col }}<br>
+    {% endfor %}
+
+    <br>
+    <button type="submit">Run Analysis</button>
+</form>
+<!---
+<h1>Configuration</h1>
+
+<form action="/results" method="POST">
+
+    <label>Treatment:</label>
+    <select name="treatment">
+        {% for col in columns %}
+            <option value="{{ col }}">{{ col }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Outcome:</label>
+    <select name="outcome">
+        {% for col in columns %}
+            <option value="{{ col }}">{{ col }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Features:</label><br>
+    {% for col in columns %}
+        <input type="checkbox" name="features" value="{{ col }}"> {{ col }}<br>
+    {% endfor %}
+
+    <br>
+
+    <button type="submit">Run Analysis</button>
+
+</form>-->
+{% endblock %}

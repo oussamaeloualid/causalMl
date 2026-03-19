@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Upload Dataset</h1>
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">Upload</button>
+</form>
+
+{% if columns %}
+    <h2>Columns:</h2>
+    <ul>
+        {% for col in columns %}
+            <li>{{ col }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if preview %}
+    <h2>Preview:</h2>
+    {{ preview|safe }}
+{% endif %}
+
+{% if columns %}
+    <a href="/config">Go to Config</a>
+{% endif %}
+
+{% endblock %}
